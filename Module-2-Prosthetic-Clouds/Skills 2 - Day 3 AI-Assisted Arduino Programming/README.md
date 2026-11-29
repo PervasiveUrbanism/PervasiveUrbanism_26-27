@@ -2,37 +2,280 @@
 
 **RC15 Skills · Prosthetic Clouds · 2026/27 · Four-hour workshop**
 
-On Day 1, we learned to read and write Arduino code. On Day 2, we built a modular GSR/GPS/SD data logger. Today we use a large language model (LLM) to explore programmable light and extend an existing system.
+On Day 1, we learned to control a single LED and explored programming fundamentals. Today we move from a single LED to a 12 × 8 matrix: first by hand coding, then by collaborating with an LLM, and finally by exploring how AI can interact with programming tools directly.
 
-**The objective is not to avoid programming. It is to develop stronger ideas, clearer specifications and better judgement about the code we create.**
-
-We begin with the Arduino Uno R4 WiFi's **built-in 12 × 8 LED matrix**, then return to the Day 2 logger. No external LED hardware is required today.
+**The objective is not to avoid programming. It is to understand the mechanism, explore its creative potential and develop judgement about the code we create.** This workshop is self-contained; a working Day 2 logger is not required.
 
 ## Learning outcomes
 
-- Discuss a technical and visual idea with an LLM **before requesting code**.
-- Turn an intention into a testable specification.
-- Generate, inspect, upload and refine Arduino sketches.
-- Develop patterns, animations and communication behaviours using the onboard matrix.
-- Understand possibilities for external LED arrays and LEDs integrated into textiles.
-- Modify the Day 2 logger while preserving its modular organisation.
-- Distinguish ordinary chat, tool calling, agents and MCP.
+- Address individual pixels, generate frames and animate patterns using arrays, loops and functions.
+- Discuss creative intentions with an LLM before requesting code; generate, test and refine a working sketch.
+- Understand how programmable light can extend to wearable surfaces.
+- Compare conversational coding, Arduino CLI and MCP-assisted workflows.
 
 ## Workshop structure
 
-| Time | Exercise | Outcome |
-| --- | --- | --- |
-| 00:00–00:30 | **001 — AI as a programming collaborator** | Think, discuss and specify |
-| 00:30–01:15 | **002 — LED matrix experiments** | A working animated pattern |
-| 01:15–02:00 | **003 — From prompt to working behaviour** | A refined visual language |
-| 02:00–03:30 | **004 — Modify the Day 2 data logger** | One tested new capability |
-| 03:30–04:00 | **005 — Agents, MCP and reflection** | Understand further possibilities and limitations |
+| Elapsed time | Activity |
+| --- | --- |
+| 00:00–01:15 | Part 1 — Hand coding the LED matrix |
+| 01:15–02:15 | Part 2 — Creative coding with AI |
+| 02:15–02:30 | Break |
+| 02:30–02:45 | Part 3 — From the matrix to the wearable |
+| 02:45–04:00 | Part 4 — Conversational coding, CLI and MCP |
 
-**Bring:** Arduino Uno R4 WiFi, USB-C data cable, computer with Arduino IDE 2.x, and access to an LLM. For Exercise 004, bring the Day 2 logger components (GSR sensor, GPS receiver and SD module) where available.
+**Bring:** Arduino Uno R4 WiFi, USB-C data cable, computer with Arduino IDE 2.x and access to an LLM. No external LED hardware or fabric is required. MCP installation is optional for students; the tutor prepares a working demonstration.
 
 ---
 
-# 001 — AI as a Programming Collaborator
+# Part 1 — Hand Coding the LED Matrix (75 minutes)
+
+The Uno R4 WiFi has 96 red LEDs arranged in 12 columns and 8 rows. Think of it as a small monochrome display. A pixel can be on (1) or off (0). A frame is the complete image at a particular moment. The Arduino_LED_Matrix library handles the hardware connections; our code controls the image. We use its bitmap interface rather than packed hexadecimal frames so that the relationship between code and image is visible.
+
+Select Arduino Uno R4 WiFi in the IDE, connect the board and upload each sketch separately. No external wiring is needed. Work through the examples without AI first. Save each working sketch in its own folder. References: [official LED matrix tutorial](https://docs.arduino.cc/tutorials/uno-r4-wifi/led-matrix/) · [LED matrix editor](https://ledmatrix-editor.arduino.cc/).
+
+The coordinate origin is the upper-left corner. Valid indices are y = 0–7 and x = 0–11. Always address pixels as `frame[y][x]`; accessing a position outside the array can cause unpredictable behaviour. The matrix library's `renderBitmap(frame, 8, 12)` transfers the image to the display. Changing an array value alone does not update the physical LEDs.
+
+### 001 — Hello Matrix
+
+**Concept:** A pixel is one addressable position in a grid. The onboard matrix has 8 rows and 12 columns.
+
+![Hello Matrix — illustrated 12 by 8 LED matrix](images/matrix-1.svg)
+
+```cpp
+// Include the library and create the matrix object
+#include <Arduino_LED_Matrix.h>
+#include <string.h>
+ArduinoLEDMatrix matrix;
+
+// Declare and initialise global variables
+byte frame[8][12] = {};  // All pixels initially off
+
+// Setup: runs once when the board starts or resets
+void setup() {
+  matrix.begin();  // Initialise the LED matrix
+  frame[3][5] = 1;  // Row 3, column 5
+  matrix.renderBitmap(frame, 8, 12);
+}
+
+// Loop: runs repeatedly while the board is powered
+void loop() {
+  // Nothing to repeat: the displayed frame remains visible.
+}
+```
+
+**Try it:** Move the pixel to each corner. What happens if you exchange row and column?
+
+### 002 — Drawing with Pixels
+
+**Concept:** A two-dimensional array stores a complete image. The first index is the row (y); the second is the column (x). Both start at zero.
+
+![Drawing with Pixels — illustrated 12 by 8 LED matrix](images/matrix-2.svg)
+
+```cpp
+// Include the library and create the matrix object
+#include <Arduino_LED_Matrix.h>
+#include <string.h>
+ArduinoLEDMatrix matrix;
+
+// Declare and initialise global variables
+byte frame[8][12] = {
+  {0,0,0,0,0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0,0,0,0,0},
+  {0,0,0,1,0,0,0,0,1,0,0,0},
+  {0,0,0,0,0,0,0,0,0,0,0,0},
+  {0,0,0,1,0,0,0,0,1,0,0,0},
+  {0,0,0,0,1,1,1,1,0,0,0,0},
+  {0,0,0,0,0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0,0,0,0,0}
+};
+
+// Setup: runs once when the board starts or resets
+void setup() {
+  matrix.begin();  // Initialise the LED matrix
+  matrix.renderBitmap(frame, 8, 12);  // Display the complete image
+}
+
+// Loop: runs repeatedly while the board is powered
+void loop() {
+  // The image is static.
+}
+```
+
+**Try it:** Draw your own symbol using only 0 and 1. Try a letter or an abstract motif.
+
+### 003 — Drawing with Loops
+
+**Concept:** Nested loops let us visit every pixel. The outer loop selects a row; the inner loop selects a column.
+
+![Drawing with Loops — illustrated 12 by 8 LED matrix](images/matrix-3.svg)
+
+```cpp
+// Include the library and create the matrix object
+#include <Arduino_LED_Matrix.h>
+#include <string.h>
+ArduinoLEDMatrix matrix;
+
+// Declare and initialise global variables
+byte frame[8][12] = {};  // All pixels initially off
+
+// Setup: runs once when the board starts or resets
+void setup() {
+  matrix.begin();  // Initialise the LED matrix
+  // Generate a checkerboard using a mathematical rule
+  for (int y = 0; y < 8; y++) {
+    for (int x = 0; x < 12; x++) {
+      frame[y][x] = (x + y) % 2;
+    }
+  }
+  matrix.renderBitmap(frame, 8, 12);
+}
+
+// Loop: runs repeatedly while the board is powered
+void loop() {
+  // The generated pattern is static.
+}
+```
+
+**Try it:** Replace the rule with x % 2 or y % 2. Can you make a diagonal using x == y?
+
+### 004 — Making Things Move
+
+**Concept:** Animation is a repeated change of state. Clear the previous frame, draw the next position, display it, and wait.
+
+![Making Things Move — illustrated 12 by 8 LED matrix](images/matrix-4.svg)
+
+```cpp
+// Include the library and create the matrix object
+#include <Arduino_LED_Matrix.h>
+#include <string.h>
+ArduinoLEDMatrix matrix;
+
+// Declare and initialise global variables
+byte frame[8][12] = {};  // All pixels initially off
+int x = 0;  // Current horizontal position
+
+// Setup: runs once when the board starts or resets
+void setup() {
+  matrix.begin();  // Initialise the LED matrix
+  // The matrix is ready for animation.
+}
+
+// Loop: runs repeatedly while the board is powered
+void loop() {
+  memset(frame, 0, sizeof(frame));  // Clear all pixels
+  frame[3][x] = 1;                  // Draw the current position
+  matrix.renderBitmap(frame, 8, 12);
+  delay(120);                       // Hold this frame briefly
+  x = (x + 1) % 12;                 // Advance and wrap to zero
+}
+```
+
+**Try it:** Change the speed. Move vertically instead. Try making two pixels travel in opposite directions.
+
+### 005 — Frames and Animation
+
+**Concept:** A sequence of stored images is a frame-by-frame animation. Here two frames alternate; the function copies the selected frame into our display buffer.
+
+![Frames and Animation — illustrated 12 by 8 LED matrix](images/matrix-5.svg)
+
+```cpp
+// Include the library and create the matrix object
+#include <Arduino_LED_Matrix.h>
+#include <string.h>
+ArduinoLEDMatrix matrix;
+
+// Declare and initialise global variables
+byte frame[8][12] = {};  // All pixels initially off
+const byte images[2][8][12] = {
+  {
+    {0,0,0,0,0,0,0,0,0,0,0,0},
+    {0,0,0,0,0,0,0,0,0,0,0,0},
+    {0,0,0,0,0,0,0,0,0,0,0,0},
+    {0,0,0,1,1,1,1,1,1,0,0,0},
+    {0,0,0,1,1,1,1,1,1,0,0,0},
+    {0,0,0,0,0,0,0,0,0,0,0,0},
+    {0,0,0,0,0,0,0,0,0,0,0,0},
+    {0,0,0,0,0,0,0,0,0,0,0,0}
+  },
+  {
+    {0,0,0,0,0,0,0,0,0,0,0,0},
+    {0,0,0,0,0,1,1,0,0,0,0,0},
+    {0,0,0,0,0,1,1,0,0,0,0,0},
+    {0,0,0,0,0,1,1,0,0,0,0,0},
+    {0,0,0,0,0,1,1,0,0,0,0,0},
+    {0,0,0,0,0,1,1,0,0,0,0,0},
+    {0,0,0,0,0,1,1,0,0,0,0,0},
+    {0,0,0,0,0,0,0,0,0,0,0,0}
+  }
+};
+int index = 0;
+
+// Setup: runs once when the board starts or resets
+void setup() {
+  matrix.begin();  // Initialise the LED matrix
+  // The animation starts in loop().
+}
+
+// Loop: runs repeatedly while the board is powered
+void loop() {
+  showFrame(index);
+  delay(300);
+  index = (index + 1) % 2;  // Alternate between two frames
+}
+// Custom function: copy and display one stored frame
+void showFrame(int n) {
+  for (int y = 0; y < 8; y++) {
+    for (int x = 0; x < 12; x++) {
+      frame[y][x] = images[n][y][x];
+    }
+  }
+  matrix.renderBitmap(frame, 8, 12);
+}
+```
+
+**Try it:** Design two new frames. Add a third frame and update both the array size and the wrap value.
+
+### 006 — Randomness
+
+**Concept:** A procedural animation calculates its frames instead of storing them. Random numbers introduce variation; a probability controls density.
+
+![Randomness — illustrated 12 by 8 LED matrix](images/matrix-6.svg)
+
+```cpp
+// Include the library and create the matrix object
+#include <Arduino_LED_Matrix.h>
+#include <string.h>
+ArduinoLEDMatrix matrix;
+
+// Declare and initialise global variables
+byte frame[8][12] = {};  // All pixels initially off
+int density = 25;  // Percentage chance of each pixel being lit
+
+// Setup: runs once when the board starts or resets
+void setup() {
+  matrix.begin();  // Initialise the LED matrix
+  // Initialise the display; no stored images are needed.
+}
+
+// Loop: runs repeatedly while the board is powered
+void loop() {
+  for (int y = 0; y < 8; y++) {
+    for (int x = 0; x < 12; x++) {
+      frame[y][x] = random(100) < density;  // 0 or 1
+    }
+  }
+  matrix.renderBitmap(frame, 8, 12);
+  delay(150);
+}
+```
+
+**Try it:** Try density values of 5, 50 and 90. Change the delay. Can you make the density change gradually?
+
+**Looking back:** Stored frames and procedural rules are two different ways of creating animation. Both ultimately produce a grid of pixel values. The simple delays used here are appropriate for a standalone display; later, when combining animation with sensing, we may need non-blocking timing.
+
+---
+
+# Part 2 — Creative Coding with AI (60 minutes)
 
 ## Think → Discuss → Specify → Code → Test → Reflect
 
@@ -59,87 +302,24 @@ LLMs may invent library functions, confuse Arduino boards or propose hardware th
 
 ---
 
-# 002 — LED Matrix Experiments
+## Develop your own generative behaviour
 
-## A small canvas for programmable light
+Start with one of your working Part 1 sketches. Share it with the LLM, explain what you understand, and discuss possible transformations before asking for code.
 
-The Arduino Uno R4 WiFi has a small LED matrix built directly into the board. It consists of **96 LEDs arranged in 12 columns and 8 rows**. Think of it as a tiny screen in which every LED represents one pixel. Unlike a conventional colour display, each pixel is simply illuminated or switched off.
+| Creative coding idea | Starting point |
+| --- | --- |
+| [Cellular automata](https://natureofcode.com/cellular-automata/) | Pixels change according to their neighbours |
+| Mathematical waves | Calculate a moving line using a sine function |
+| [Random walkers](https://natureofcode.com/random/) | A point takes a random step each frame |
+| [Particle systems](https://natureofcode.com/particles/) | Several points move independently |
+| Noise patterns | Gradually changing values produce coherent variation |
+| Emergent behaviour | Simple local rules produce complex collective patterns |
 
-The Arduino controls the matrix through a program. We can define which LEDs should be illuminated to create a **frame**—a single image or pattern. By displaying different frames in quick succession, we create the impression of movement. Alternatively, we can use mathematical rules to generate changing patterns, such as waves, pulses or randomly moving points.
+Choose one behaviour. Ask the LLM for three interpretations, then agree on a minimal implementation for the onboard matrix. Specify speed, direction, density, edge behaviour and what would count as success. Keep parameters easy to change. Upload, observe, describe the actual result and refine one aspect at a time. Keep your last working version before each major change.
 
-The matrix is controlled using the **`Arduino_LED_Matrix` library**, which provides functions for displaying patterns and animations. We do not need to control the individual electrical connections ourselves. Instead, we can concentrate on designing the visual behaviour.
+**Deliverable:** One working AI-assisted animation, its starting sketch, a short specification and evidence of testing. Explain one design decision and one technical limitation.
 
-Although the resolution is limited, the matrix is an excellent starting point for exploring how light can communicate through **position, rhythm, repetition, density and movement**.
-
-References: [Arduino Uno R4 WiFi](https://docs.arduino.cc/hardware/uno-r4-wifi/) · [Arduino LED matrix tutorial](https://docs.arduino.cc/tutorials/uno-r4-wifi/led-matrix/).
-
-## Verify the hardware first
-
-In the Arduino IDE, select **Arduino Uno R4 WiFi**, open an LED matrix example and upload it. Check that the display works before introducing AI-generated code.
-
-A minimal static frame example:
-
-```cpp
-#include <Arduino_LED_Matrix.h>
-
-ArduinoLEDMatrix matrix;
-
-const uint32_t frame[] = {
-  0x00000000,
-  0x00F00F00,
-  0x00000000
-};
-
-void setup() {
-  matrix.begin();
-  matrix.loadFrame(frame);
-}
-
-void loop() {
-}
-```
-
-The frame uses the library's packed representation of 12 × 8 pixels. The [Arduino LED matrix editor](https://ledmatrix-editor.arduino.cc/) and official examples help explain how frames are constructed. Ask the LLM to explain the representation it uses.
-
-## Exercise A — Describe a visual idea
-
-Choose or invent a behaviour:
-
-- A pulse travelling from one edge to another.
-- Ripples expanding from a point.
-- A constellation of flickering points.
-- A transition between order and randomness.
-- A simple symbol or pattern representing a message.
-
-**Before generating code**, ask the LLM for three interpretations. Select one, then agree on direction, duration, speed and repetition. Request a minimal sketch for the **Uno R4 WiFi onboard matrix** and upload it.
-
-**Outcome:** A working pattern you can explain and demonstrate.
-
-## Exercise B — Make the pattern more expressive
-
-Treat the LED matrix as a tiny design surface. Explore:
-
-- **Rhythm:** steady, irregular, accelerating or slowing pulses.
-- **Movement:** diagonals, waves, rotation, travelling points.
-- **Density:** sparse, clustered or dispersed pixels.
-- **Transformation:** growth, fragmentation, merging or disappearance.
-- **Communication:** a pattern associated with a recognisable state.
-
-Ask the LLM to make useful parameters easy to change, such as `speed`, `density` and `direction`. Change one parameter at a time.
-
-### Frame-by-frame versus procedural animation
-
-A **frame-by-frame** animation displays predefined images in sequence. A **procedural** animation calculates pixel states from rules or equations.
-
-Which is better for your design? Stored frames may be suitable for a repeated icon; procedural approaches may better suit evolving waves or generative patterns.
-
-**Challenge:** Can a few simple rules produce a visually rich behaviour?
-
----
-
-# 003 — From Prompt to Working Behaviour
-
-## Design a visual language
+## Optional challenge — Design a visual language
 
 Imagine your Arduino needs to communicate three states without text:
 
@@ -176,7 +356,7 @@ Save the sketch and record:
 - One decision **you** made.
 - One limitation or unresolved question.
 
-## Beyond the Onboard Matrix — Light as a Material and Communication Medium
+# Part 3 — From the Matrix to the Wearable (15 minutes)
 
 **This is a discussion chapter, not an additional hardware exercise.** Today we only program the onboard matrix. The same ideas can, however, extend to much larger, coloured and spatially distributed systems.
 
@@ -201,96 +381,12 @@ The purpose is to begin thinking of **light as programmable information and as a
 
 ---
 
-# 004 — Add an LED Status Display to the Day 2 Logger
 
-**Compulsory practical exercise · 90 minutes**
+See [Day 1 — Responsive Textiles and Wearable Technologies](../Skills%202%20-%20Day%201%20Arduino%20Coding/README.md#responsive-textiles-and-wearable-technologies) for material and design precedents.
 
-## The brief
+# Part 4 — From Conversational to Agentic Programming (75 minutes)
 
-On Day 2, we built a data logger with a GSR sensor, GPS receiver and SD card. Today, add a **visual status interface** using the Uno R4 WiFi's onboard **12 × 8 LED matrix**.
-
-The display must reflect what the logger is **actually doing**. It is not a decorative animation running independently of the sensors and SD card. Keep the existing logger working, including its CSV output.
-
-### Required states
-
-| State | Trigger in the program | Visual intention |
-| --- | --- | --- |
-| **Waiting for GPS** | SD card initialised, but no valid GPS fix | A calm, repeating pulse |
-| **Recording** | GPS fix available and the latest SD write succeeded | A travelling line or wave |
-| **SD error** | SD initialisation fails, or a data write fails | An unmistakable warning pattern |
-
-**Priority:** SD error overrides other states. If the SD card is healthy but the GPS fix is lost, return to Waiting. Only show Recording after a successful write, not merely because a GPS fix exists.
-
-These are starting points for the visual language: you may design different animations, provided the three states are clearly distinguishable.
-
-## Stage 1 — Understand the existing code (15 minutes)
-
-Open your **working Day 2 sketch** and locate:
-
-- `readGPS()`: where does the program determine whether a valid GPS fix is available?
-- `saveData()`: how can it report that a CSV write succeeded or failed?
-- `setup()`: where is SD card initialisation checked?
-- `loop()`: where should the status display be updated?
-
-Discuss this with the LLM **without requesting code**:
-
-> I have a working Arduino Uno R4 WiFi data logger with GSR, GPS and SD card modules. I want to add a status display on the onboard 12 × 8 LED matrix. Before generating code, identify where my existing sketch determines GPS validity and SD write success. Suggest how to represent Waiting, Recording and SD Error without disrupting sampling or logging. Preserve the current pins and CSV structure.
-
-Do not assume that a GPS receiver providing serial data means it has a valid **fix**.
-
-## Stage 2 — Specify the interface (15 minutes)
-
-Sketch three patterns on a 12 × 8 grid or describe them in words. Decide:
-
-1. How will each state be visually recognisable?
-2. What happens when the state changes?
-3. Which state has priority?
-4. How frequently must the animation update?
-
-Ask the LLM to propose a **small, separate display module** (for example `updateStatusDisplay()`) and a clear way of representing state. An `enum` such as `WAITING_FOR_GPS`, `RECORDING`, `SD_ERROR` is one possible approach.
-
-## Stage 3 — Implement incrementally (30 minutes)
-
-1. **Start with the Day 2 sketch**, not a rewritten logger.
-2. Add the matrix library and initialise it in `setup()`.
-3. Implement the three status patterns, initially switching between them with a temporary test variable.
-4. Connect the patterns to **real GPS validity and SD success/failure conditions**.
-5. Use a **non-blocking animation update**, based on `millis()` or equivalent scheduling, rather than long `delay()` calls. GPS data must still be processed and sensor data logged.
-
-Ask the LLM to explain every change. Preserve the original pin assignments, existing functions and CSV columns. Make one change at a time and compile frequently.
-
-**Important:** A status such as Recording should be based on an actual successful SD write. Decide what should appear before the first successful write; do not invent a success state.
-
-## Stage 4 — Test the whole system (20 minutes)
-
-| Test | Expected result | Evidence |
-| --- | --- | --- |
-| SD card ready, GPS has no fix | Waiting animation | Observe the matrix |
-| Valid GPS fix and confirmed successful CSV write | Recording animation | Observe matrix **and inspect CSV** |
-| SD card missing at startup | Error animation | Observe the matrix |
-| GPS fix lost after recording | Returns to Waiting | Observe transition |
-| Normal operation for several minutes | Animation continues without interrupting logging | Check timestamps and rows in CSV |
-
-**Practical note:** A real GPS fix may be difficult indoors. If so, verify the visual state logic using a **temporary simulated GPS-validity flag**, clearly label this as a simulation, and test with real GPS when reception is available. Do not report a simulated test as a successful GPS test.
-
-If an error occurs, describe the **observed behaviour** and relevant compiler or serial output to the LLM before requesting a fix.
-
-## Stage 5 — Demonstrate and reflect (10 minutes)
-
-Show your three states and explain:
-
-- Which existing functions you changed, and why.
-- How the program knows which state to display.
-- How the animation avoids blocking GPS reception and SD logging.
-- What you tested on real hardware, and what (if anything) was simulated.
-
-**Deliverable:** The modified Arduino sketch, a short state specification, and evidence that the CSV logger still works.
-
----
-
-# 005 — Agents, Tool Calling and Reflection
-
-## Beyond copying code from a chat
+## A — Conversational coding: discussion and manual code transfer
 
 In today's exercises, the workflow is:
 
@@ -303,7 +399,7 @@ flowchart LR
     B --> S
 ```
 
-The student evaluates suggestions, uploads the code and observes the hardware.
+The student evaluates suggestions, uploads the code and observes the hardware. Use the same working LED matrix sketch from Parts 1–2 for all three workflows so that we compare the programming methods rather than different hardware. Allow 15 minutes for this manual workflow, 30 minutes for CLI and 30 minutes for MCP.
 
 **Tool calling** lets an AI assistant request actions through connected tools. An **agentic workflow** may combine steps such as reading project files, editing code, running a build and interpreting diagnostics.
 
@@ -326,7 +422,7 @@ flowchart LR
 - What did you learn only by testing the physical Arduino?
 - Which actions would you allow an agent to perform automatically, and which should require your approval?
 
-## Arduino CLI — From the IDE to the Command Line
+## B — Arduino CLI: From the IDE to the Command Line
 
 ### What is Arduino CLI?
 
@@ -410,18 +506,7 @@ Connect the **Uno R4 WiFi** with a USB data cable. Note the port shown by `board
 arduino-cli sketch new MyFirstSketch
 ```
 
-Open `MyFirstSketch/MyFirstSketch.ino` in your preferred text editor. Replace its contents with:
-
-```cpp
-void setup() {
-  Serial.begin(9600);
-}
-
-void loop() {
-  Serial.println("Hello from Arduino!");
-  delay(1000);
-}
-```
+Open `MyFirstSketch/MyFirstSketch.ino` in your preferred text editor. Copy your working Part 1 matrix sketch into it. If you want to observe serial output too, add `Serial.begin(9600);` in setup and a short diagnostic message in loop.
 
 **3. Compile the sketch:**
 
@@ -445,9 +530,9 @@ Replace `COM6` with your actual port. Uploading transfers the program to the phy
 arduino-cli monitor -p COM6 -c baudrate=9600
 ```
 
-The board should print a message every second. Close any other Serial Monitor before opening this one; the port may not be shareable. Use **Ctrl+C** to stop monitoring.
+If you added serial diagnostics, the board should print those messages. Otherwise observe the matrix directly. Close any other Serial Monitor before opening this one; the port may not be shareable. Use **Ctrl+C** to stop monitoring.
 
-**Try it:** Change the message in your editor. What must you do before the board runs the new version? Then deliberately introduce a small syntax error, compile again and read the diagnostic message.
+**Try it:** Change an animation parameter in your editor. What must you do before the board runs the new version? Then deliberately introduce a small syntax error, compile again and read the diagnostic message.
 
 ### Why this matters for AI and MCP
 
@@ -459,7 +544,7 @@ An AI assistant with **file-editing tools** could modify the sketch. With an app
 
 In the following demonstration, we use this distinction to understand what the AI assistant does, what the tools do and what still requires human observation and approval.
 
-## Prepared demonstration — Arduino CLI and MCP (Windows)
+## C — Arduino MCP: Prepared demonstration (Windows)
 
 **The installation is optional for students.** The tutor should configure and test this on a Windows demonstration computer *before class*. The regular Arduino IDE workflow remains available to everyone, including students without an MCP-compatible desktop AI client.
 
@@ -536,9 +621,9 @@ The `npx.cmd` executable is used for Windows. If the client cannot find `npx.cmd
 
 Close Arduino IDE's Serial Monitor before opening a serial session through MCP, as two programs may not be able to use the same COM port simultaneously.
 
-**Troubleshooting:** Check PATH, COM port, correct board core, JSON syntax, sketch folder location, and whether another program is using the serial port. Do not troubleshoot individual student installations during the compulsory logger exercise.
+**Troubleshooting:** Check PATH, COM port, correct board core, JSON syntax, sketch folder location, and whether another program is using the serial port. Do not let individual installation problems interrupt the core LED matrix workshop.
 
-### Timing for Exercise 005 (30 minutes)
+### Timing for the MCP demonstration (30 minutes)
 
 | Time | Activity |
 | --- | --- |
@@ -552,7 +637,7 @@ Close Arduino IDE's Serial Monitor before opening a serial session through MCP, 
 
 ## Before leaving
 
-Save your final sketch, specification and evidence of testing. Keep the original Day 2 sketch so you can compare versions and restore a working system.
+Save your final sketch, specification and evidence of testing. Keep your original hand-coded sketch so you can compare versions and restore a working system.
 
 **Central lesson:** AI can accelerate experimentation, but design intention, technical understanding and critical judgement remain yours.
 
@@ -567,9 +652,96 @@ Save your final sketch, specification and evidence of testing. Keep the original
 
 ---
 
-# Appendix — Further Data Logger Extensions (Optional)
+# Appendix A — Add an LED Status Display to the Day 2 Logger
 
-These are **not part of the compulsory 90-minute Exercise 004**. Try them after the workshop if you want to develop the logger further.
+**Optional extension · approximately 90 minutes · requires a working Day 2 logger**
+
+## The brief
+
+On Day 2, we built a data logger with a GSR sensor, GPS receiver and SD card. In this optional extension, add a **visual status interface** using the Uno R4 WiFi's onboard **12 × 8 LED matrix**.
+
+The display must reflect what the logger is **actually doing**. It is not a decorative animation running independently of the sensors and SD card. Keep the existing logger working, including its CSV output.
+
+### Required states
+
+| State | Trigger in the program | Visual intention |
+| --- | --- | --- |
+| **Waiting for GPS** | SD card initialised, but no valid GPS fix | A calm, repeating pulse |
+| **Recording** | GPS fix available and the latest SD write succeeded | A travelling line or wave |
+| **SD error** | SD initialisation fails, or a data write fails | An unmistakable warning pattern |
+
+**Priority:** SD error overrides other states. If the SD card is healthy but the GPS fix is lost, return to Waiting. Only show Recording after a successful write, not merely because a GPS fix exists.
+
+These are starting points for the visual language: you may design different animations, provided the three states are clearly distinguishable.
+
+## Stage 1 — Understand the existing code (15 minutes)
+
+Open your **working Day 2 sketch** and locate:
+
+- `readGPS()`: where does the program determine whether a valid GPS fix is available?
+- `saveData()`: how can it report that a CSV write succeeded or failed?
+- `setup()`: where is SD card initialisation checked?
+- `loop()`: where should the status display be updated?
+
+Discuss this with the LLM **without requesting code**:
+
+> I have a working Arduino Uno R4 WiFi data logger with GSR, GPS and SD card modules. I want to add a status display on the onboard 12 × 8 LED matrix. Before generating code, identify where my existing sketch determines GPS validity and SD write success. Suggest how to represent Waiting, Recording and SD Error without disrupting sampling or logging. Preserve the current pins and CSV structure.
+
+Do not assume that a GPS receiver providing serial data means it has a valid **fix**.
+
+## Stage 2 — Specify the interface (15 minutes)
+
+Sketch three patterns on a 12 × 8 grid or describe them in words. Decide:
+
+1. How will each state be visually recognisable?
+2. What happens when the state changes?
+3. Which state has priority?
+4. How frequently must the animation update?
+
+Ask the LLM to propose a **small, separate display module** (for example `updateStatusDisplay()`) and a clear way of representing state. An `enum` such as `WAITING_FOR_GPS`, `RECORDING`, `SD_ERROR` is one possible approach.
+
+## Stage 3 — Implement incrementally (30 minutes)
+
+1. **Start with the Day 2 sketch**, not a rewritten logger.
+2. Add the matrix library and initialise it in `setup()`.
+3. Implement the three status patterns, initially switching between them with a temporary test variable.
+4. Connect the patterns to **real GPS validity and SD success/failure conditions**.
+5. Use a **non-blocking animation update**, based on `millis()` or equivalent scheduling, rather than long `delay()` calls. GPS data must still be processed and sensor data logged.
+
+Ask the LLM to explain every change. Preserve the original pin assignments, existing functions and CSV columns. Make one change at a time and compile frequently.
+
+**Important:** A status such as Recording should be based on an actual successful SD write. Decide what should appear before the first successful write; do not invent a success state.
+
+## Stage 4 — Test the whole system (20 minutes)
+
+| Test | Expected result | Evidence |
+| --- | --- | --- |
+| SD card ready, GPS has no fix | Waiting animation | Observe the matrix |
+| Valid GPS fix and confirmed successful CSV write | Recording animation | Observe matrix **and inspect CSV** |
+| SD card missing at startup | Error animation | Observe the matrix |
+| GPS fix lost after recording | Returns to Waiting | Observe transition |
+| Normal operation for several minutes | Animation continues without interrupting logging | Check timestamps and rows in CSV |
+
+**Practical note:** A real GPS fix may be difficult indoors. If so, verify the visual state logic using a **temporary simulated GPS-validity flag**, clearly label this as a simulation, and test with real GPS when reception is available. Do not report a simulated test as a successful GPS test.
+
+If an error occurs, describe the **observed behaviour** and relevant compiler or serial output to the LLM before requesting a fix.
+
+## Stage 5 — Demonstrate and reflect (10 minutes)
+
+Show your three states and explain:
+
+- Which existing functions you changed, and why.
+- How the program knows which state to display.
+- How the animation avoids blocking GPS reception and SD logging.
+- What you tested on real hardware, and what (if anything) was simulated.
+
+**Deliverable:** The modified Arduino sketch, a short state specification, and evidence that the CSV logger still works.
+
+---
+
+# Appendix B — Further Data Logger Extensions (Optional)
+
+These are **optional extensions for students with a functioning logger**. Try them after the workshop if you want to develop the logger further.
 
 - **Continue logging without GPS:** Save GSR readings at a defined interval and mark missing coordinates clearly in the CSV.
 - **Improve timing:** Explore a `millis()`-based scheduler to reduce blocking and improve GPS reception while sampling GSR.
