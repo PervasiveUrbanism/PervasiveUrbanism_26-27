@@ -136,6 +136,28 @@ void loop() {
 }
 ```
 
+#### The modulo operator (%) — repetition and wrapping around
+
+The modulo operator `%` returns the remainder after integer division (for the non-negative numbers used here).
+
+| Expression | Result |
+| --- | --- |
+| `0 % 2` | 0 |
+| `1 % 2` | 1 |
+| `2 % 2` | 0 |
+| `3 % 2` | 1 |
+| `4 % 2` | 0 |
+
+Notice how the results alternate between 0 and 1. In our checkerboard, `(x + y) % 2` uses the sum of the row and column indices to decide whether each LED is on or off. Moving one pixel horizontally or vertically changes that sum by one, so neighbouring pixels alternate.
+
+**Watch: The Modulo Operator with Golan Levin — The Coding Train**
+
+[![The Modulo Operator with Golan Levin — video thumbnail](https://img.youtube.com/vi/r5Iy3v1co0A/hqdefault.jpg)](https://www.youtube.com/watch?v=r5Iy3v1co0A)
+
+[Watch on YouTube](https://www.youtube.com/watch?v=r5Iy3v1co0A) · [Tutorial page](https://codingtrain.github.io/website-archive/GuestTutorials/006-golan-levin-modulo-operator)
+
+Golan Levin explores the creative possibilities of modulo using Processing and p5.js. Although the examples use a different programming environment, the mathematical principle is the same in Arduino.
+
 **Try it:** Replace the rule with x % 2 or y % 2. Can you make a diagonal using x == y?
 
 ### 004 — Making Things Move
@@ -169,6 +191,19 @@ void loop() {
   x = (x + 1) % 12;                 // Advance and wrap to zero
 }
 ```
+
+#### Using modulo to wrap around
+
+`x = (x + 1) % 12;` increases the horizontal coordinate by one and keeps it within the twelve valid column indices (0–11).
+
+| Current x | x + 1 | (x + 1) % 12 |
+| --- | --- | --- |
+| 9 | 10 | 10 |
+| 10 | 11 | 11 |
+| 11 | 12 | 0 |
+| 0 | 1 | 1 |
+
+When the pixel reaches the last column, it returns to the first. Without this wrap-around, the program would eventually access a position outside the array. For vertical movement, use modulo 8 instead, because the matrix has eight rows.
 
 **Try it:** Change the speed. Move vertically instead. Try making two pixels travel in opposite directions.
 
@@ -232,6 +267,8 @@ void showFrame(int n) {
   matrix.renderBitmap(frame, 8, 12);
 }
 ```
+
+**Modulo revisited:** `index = (index + 1) % 2;` cycles through the two stored frames (0, 1, 0, 1, ...). The same operator has now been used to create a spatial pattern, wrap a moving coordinate and repeat an animation.
 
 **Try it:** Design two new frames. Add a third frame and update both the array size and the wrap value.
 
