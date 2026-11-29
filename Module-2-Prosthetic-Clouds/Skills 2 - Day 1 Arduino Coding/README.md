@@ -493,15 +493,17 @@ You will also see variable declarations and, later, functions that you write you
 **Concept:** A program executes instructions in sequence. The `loop()` function repeats them.
 
 ```cpp
+// Setup: runs once when the board starts or resets
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);  // Configure the built-in LED pin as an output
 }
 
+// Loop: runs repeatedly while the board is powered
 void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);
-  delay(1000);
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(1000);
+  digitalWrite(LED_BUILTIN, HIGH);  // Switch the LED on
+  delay(1000);  // Wait 1000 milliseconds
+  digitalWrite(LED_BUILTIN, LOW);  // Switch the LED off
+  delay(1000);  // Wait 1000 milliseconds
 }
 ```
 
@@ -525,17 +527,20 @@ void loop() {
 **Concept:** A variable gives a stored value a name. The value can be used in several places and changed later.
 
 ```cpp
+// Declare and initialise global variables
 int pause = 1000;
 
+// Setup: runs once when the board starts or resets
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);  // Configure the built-in LED pin as an output
 }
 
+// Loop: runs repeatedly while the board is powered
 void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);
-  delay(pause);
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(pause);
+  digitalWrite(LED_BUILTIN, HIGH);  // Switch the LED on
+  delay(pause);  // Wait for the specified duration in milliseconds
+  digitalWrite(LED_BUILTIN, LOW);  // Switch the LED off
+  delay(pause);  // Wait for the specified duration in milliseconds
 }
 ```
 
@@ -555,20 +560,23 @@ pause = 200;       // Assign a new value later
 **Concept:** A function is a named block of instructions that can be reused. A **parameter** receives information when the function is called.
 
 ```cpp
+// Setup: runs once when the board starts or resets
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);  // Configure the built-in LED pin as an output
 }
 
+// Loop: runs repeatedly while the board is powered
 void loop() {
-  flash(100);
-  flash(500);
+  flash(100);  // Call flash with a short duration
+  flash(500);  // Call flash with a longer duration
 }
 
+// Custom function: runs only when called
 void flash(int pause) {
-  digitalWrite(LED_BUILTIN, HIGH);
-  delay(pause);
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(pause);
+  digitalWrite(LED_BUILTIN, HIGH);  // Switch the LED on
+  delay(pause);  // Wait for the specified duration in milliseconds
+  digitalWrite(LED_BUILTIN, LOW);  // Switch the LED off
+  delay(pause);  // Wait for the specified duration in milliseconds
 }
 ```
 
@@ -583,25 +591,29 @@ void flash(int pause) {
 **Concept:** A condition allows the program to choose which instructions to execute.
 
 ```cpp
+// Declare and initialise global variables
 bool fast = true;
 
+// Setup: runs once when the board starts or resets
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);  // Configure the built-in LED pin as an output
 }
 
+// Loop: runs repeatedly while the board is powered
 void loop() {
-  if (fast == true) {
+  if (fast == true) {  // Check the Boolean variable
     flash(100);
-  } else {
+  } else {  // Otherwise use the slower pattern
     flash(500);
   }
 }
 
+// Custom function: runs only when called
 void flash(int pause) {
-  digitalWrite(LED_BUILTIN, HIGH);
-  delay(pause);
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(pause);
+  digitalWrite(LED_BUILTIN, HIGH);  // Switch the LED on
+  delay(pause);  // Wait for the specified duration in milliseconds
+  digitalWrite(LED_BUILTIN, LOW);  // Switch the LED off
+  delay(pause);  // Wait for the specified duration in milliseconds
 }
 ```
 
@@ -616,23 +628,26 @@ A `bool` stores either `true` or `false`. `if` checks a condition; `else` suppli
 **Concept:** A `for` loop repeats a block of instructions according to a counter and condition. It is different from Arduino's special `loop()` function, which repeats the whole main program.
 
 ```cpp
+// Setup: runs once when the board starts or resets
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);  // Configure the built-in LED pin as an output
 }
 
+// Loop: runs repeatedly while the board is powered
 void loop() {
-  for (int i = 0; i < 10; i = i + 1) {
+  for (int i = 0; i < 10; i = i + 1) {  // Repeat ten times using a local counter
     flash(100);
   }
 
-  delay(2000);
+  delay(2000);  // Wait two seconds before repeating
 }
 
+// Custom function: runs only when called
 void flash(int pause) {
-  digitalWrite(LED_BUILTIN, HIGH);
-  delay(pause);
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(pause);
+  digitalWrite(LED_BUILTIN, HIGH);  // Switch the LED on
+  delay(pause);  // Wait for the specified duration in milliseconds
+  digitalWrite(LED_BUILTIN, LOW);  // Switch the LED off
+  delay(pause);  // Wait for the specified duration in milliseconds
 }
 ```
 
@@ -653,25 +668,29 @@ The counter takes the values **0 through 9**: that is ten repetitions. After the
 **Concept:** An **array** stores several values of the same type under one name. Each value has an **index**, starting at zero.
 
 ```cpp
+// Declare and initialise global variables
 int timings[] = {200, 40, 50, 500, 70};
 
+// Setup: runs once when the board starts or resets
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);  // Configure the built-in LED pin as an output
 }
 
+// Loop: runs repeatedly while the board is powered
 void loop() {
-  for (int i = 0; i < 5; i++) {
-    flash(timings[i]);
+  for (int i = 0; i < 5; i++) {  // Visit each of the five array elements
+    flash(timings[i]);  // Use the value at the current index
   }
 
-  delay(2000);
+  delay(2000);  // Wait two seconds before repeating
 }
 
+// Custom function: runs only when called
 void flash(int pause) {
-  digitalWrite(LED_BUILTIN, HIGH);
-  delay(pause);
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(pause);
+  digitalWrite(LED_BUILTIN, HIGH);  // Switch the LED on
+  delay(pause);  // Wait for the specified duration in milliseconds
+  digitalWrite(LED_BUILTIN, LOW);  // Switch the LED off
+  delay(pause);  // Wait for the specified duration in milliseconds
 }
 ```
 
@@ -690,13 +709,15 @@ void flash(int pause) {
 **Concept:** **Serial communication** allows the Arduino to send information to your computer. The **Serial Monitor** in the IDE displays it. This is also a useful debugging tool.
 
 ```cpp
+// Setup: runs once when the board starts or resets
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(9600);  // Start serial communication at 9600 baud
 }
 
+// Loop: runs repeatedly while the board is powered
 void loop() {
-  Serial.println("Hello from Arduino!");
-  delay(1000);
+  Serial.println("Hello from Arduino!");  // Send a message followed by a new line
+  delay(1000);  // Wait 1000 milliseconds
 }
 ```
 
@@ -711,21 +732,23 @@ void loop() {
 **Concept:** Serial communication also works in the other direction: the computer can send a command to the Arduino.
 
 ```cpp
+// Setup: runs once when the board starts or resets
 void setup() {
-  Serial.begin(9600);
-  pinMode(LED_BUILTIN, OUTPUT);
+  Serial.begin(9600);  // Start serial communication at 9600 baud
+  pinMode(LED_BUILTIN, OUTPUT);  // Configure the built-in LED pin as an output
 }
 
+// Loop: runs repeatedly while the board is powered
 void loop() {
-  if (Serial.available() > 0) {
-    char command = Serial.read();
+  if (Serial.available() > 0) {  // Check whether incoming data is available
+    char command = Serial.read();  // Read one character into a local variable
 
-    if (command == '1') {
-      digitalWrite(LED_BUILTIN, HIGH);
-      Serial.println("LED ON");
-    } else if (command == '0') {
-      digitalWrite(LED_BUILTIN, LOW);
-      Serial.println("LED OFF");
+    if (command == '1') {  // Check for the character '1'
+      digitalWrite(LED_BUILTIN, HIGH);  // Switch the LED on
+      Serial.println("LED ON");  // Confirm the action
+    } else if (command == '0') {  // Otherwise check for the character '0'
+      digitalWrite(LED_BUILTIN, LOW);  // Switch the LED off
+      Serial.println("LED OFF");  // Confirm the action
     }
   }
 }
