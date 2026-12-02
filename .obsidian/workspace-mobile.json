@@ -1,0 +1,218 @@
+{
+  "main": {
+    "id": "14eee6ca5156af82",
+    "type": "split",
+    "children": [
+      {
+        "id": "202a300dacb9cbb3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "36d715f09327fba6",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "f1c1b4eae6e7da6e",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "65e9d50384e50bcf",
+        "type": "leaf",
+        "state": {
+          "type": "file-explorer",
+          "state": {
+            "sortOrder": "alphabetical",
+            "autoReveal": false,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-folder-closed",
+          "title": "Files"
+        }
+      },
+      {
+        "id": "02b2fe1ccfac35fe",
+        "type": "leaf",
+        "state": {
+          "type": "search",
+          "state": {
+            "query": "",
+            "matchingCase": false,
+            "explainSearch": false,
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical"
+          },
+          "icon": "lucide-search",
+          "title": "Search"
+        }
+      },
+      {
+        "id": "4ae0c0f616cdc81e",
+        "type": "leaf",
+        "state": {
+          "type": "tag",
+          "state": {
+            "sortOrder": "frequency",
+            "useHierarchy": true,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-tags",
+          "title": "Tags"
+        }
+      },
+      {
+        "id": "a11cd5a34d504fd3",
+        "type": "leaf",
+        "state": {
+          "type": "all-properties",
+          "state": {
+            "sortOrder": "frequency",
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-archive",
+          "title": "All properties"
+        }
+      },
+      {
+        "id": "6c265e2774e5eb8a",
+        "type": "leaf",
+        "state": {
+          "type": "bookmarks",
+          "state": {
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-bookmark",
+          "title": "Bookmarks"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "right": {
+    "id": "f0e8002ee319b4a1",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "c42ab27971686371",
+        "type": "leaf",
+        "state": {
+          "type": "backlink",
+          "state": {
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical",
+            "showSearch": false,
+            "searchQuery": "",
+            "backlinkCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-coming-in",
+          "title": "Backlinks"
+        }
+      },
+      {
+        "id": "81ce35d4578dfd9a",
+        "type": "leaf",
+        "state": {
+          "type": "outgoing-link",
+          "state": {
+            "linksCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-going-out",
+          "title": "Outgoing links"
+        }
+      },
+      {
+        "id": "ef430d7f14e8557c",
+        "type": "leaf",
+        "state": {
+          "type": "outline",
+          "state": {
+            "followCursor": false,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-list",
+          "title": "Outline"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "36d715f09327fba6",
+  "lastOpenFiles": [
+    "assets/Landscape.png",
+    "assets/pleated-e-textiles-indigo.jpg",
+    "assets/pleated-e-textiles-binary-switch.jpg",
+    "assets/A_Playable _City.png",
+    "assets",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/02 - OpenStreetMap/assets/aerial_0.jpg",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/04 - Shapefiles/Road_LAeq_16h_London/Road_LAeq_16h_London.sbx",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/04 - Shapefiles/Road_LAeq_16h_London/Road_LAeq_16h_London.shx",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/04 - Shapefiles/Road_LAeq_16h_London/Road_LAeq_16h_London.shp",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/04 - Shapefiles/Road_LAeq_16h_London/Road_LAeq_16h_London.dbf",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/04 - Shapefiles/Road_LAeq_16h_London/Road_LAeq_16h_London.shp.xml",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/04 - Shapefiles/Road_LAeq_16h_London/Road_LAeq_16h_London.sbn",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/04 - Shapefiles/Road_LAeq_16h_London/Road_LAeq_16h_London.prj",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/03 - Raster Images/temp/aerial_0.jpg",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/06 - Heron Example Files/heronexample/Heron_Example.gh",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/06 - Heron Example Files/heronexample/Heron_Example.3dm",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/05 - Topography/temp/aerial_0.jpg",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/02 - OpenStreetMap/README.md",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 01 - Importing Spatial Data into Grasshopper/01 - Text and Coordinates/README.md",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/Exercise 02 - Grid Sampling and Spatial Analysis/02 - Full Example/aerial_0.jpg",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 2 Data Gathering and Analysis/Exercise 05 - Interactive Maps with Folium/assets/map-centre-and-zoom.svg",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 2 Data Gathering and Analysis/Exercise 02 - Flickr API/assets/dataframe-to-folium.svg",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 2 Data Gathering and Analysis/Exercise 02 - Flickr API/assets/bounding-box.svg",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 2 Data Gathering and Analysis/Exercise 02 - Flickr API/README.md",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 2 Data Gathering and Analysis/Exercise 04 - Agentic Coding/README.md",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 3 Data Representation/README.md",
+    "Module-1-Cartographies-of-Affect/Skills 1 - Day 2 Data Gathering and Analysis/README.md",
+    "Module-1-Cartographies-of-Affect/README.md",
+    "RC15_ETIQUETTE.md",
+    "README.md",
+    "TEMP_RC15_Launch_Speaking_Notes_Slides_09-10.md",
+    "Module-3-Textiles-Sensing-Surfaces/README.md",
+    "Resources.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 2 Sensors and Actuators/libraries/ArduinoOSC/examples/node/node_modules/osc-min/lib/install.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 2 Sensors and Actuators/libraries/ArduinoOSC/examples/node/node_modules/binpack/changes.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 2 Sensors and Actuators/libraries/ArduinoOSC/examples/node/node_modules/binpack/readme.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 2 Sensors and Actuators/libraries/ArduinoOSC/examples/node/node_modules/osc-min/readme.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 2 Sensors and Actuators/libraries/ArduinoOSC/examples/node/node_modules/jspack/README.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 2 Sensors and Actuators/libraries/ArduinoOSC/ArduinoOSC/util/TeensyDirtySTLErrorSolution/README.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 1 Arduino Coding/libraries/ConfigurableFirmata/extras/test/readme.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 2 Sensors and Actuators/libraries/ArduinoOSC/examples/node/README.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 2 Sensors and Actuators/libraries/ArduinoOSC/examples/python/README.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 1 Arduino Coding/libraries/SD/docs/readme.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 1 Arduino Coding/libraries/SD/docs/api.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 2 Sensors and Actuators/libraries/Arduino_APDS9960/docs/readme.md",
+    "Module-2-Prosthetic-Clouds/Skills 2 - Day 2 Sensors and Actuators/libraries/Arduino_APDS9960/docs/api.md"
+  ]
+}

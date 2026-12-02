@@ -306,34 +306,6 @@ void loop() {
 }
 ```
 
-#### Controlling randomness with density
-
-The function `random(100)` generates a pseudo-random integer between 0 and 99. We compare this number with the variable `density`, which acts as a threshold.
-
-For example, if `density = 25`, any random number below 25 switches the pixel on. All other numbers switch it off. We can express this using the familiar `if` and `else` structure:
-
-```cpp
-int r = random(100);
-
-if (r < density) {
-  frame[y][x] = 1;
-} else {
-  frame[y][x] = 0;
-}
-```
-
-In C/C++, the Boolean values `true` and `false` convert to 1 and 0 respectively. We can therefore write the same operation in a single line:
-
-```cpp
-frame[y][x] = random(100) < density;
-```
-
-The nested loops make a new random choice for each of the 96 pixels. A density of 25 gives each pixel a 25% chance of being illuminated — approximately 24 LEDs on average, but not necessarily exactly 24 in every frame. Lower densities produce sparse patterns; higher densities produce denser ones.
-
-We are no longer designing individual images, but **designing the rules that generate them**.
-
-Further reading (optional): [Daniel Shiffman — The Nature of Code: Randomness](https://natureofcode.com/random/).
-
 **Try it:** Try density values of 5, 50 and 90. Change the delay. Can you make the density change gradually?
 
 **Looking back:** Stored frames and procedural rules are two different ways of creating animation. Both ultimately produce a grid of pixel values. The simple delays used here are appropriate for a standalone display; later, when combining animation with sensing, we may need non-blocking timing.
