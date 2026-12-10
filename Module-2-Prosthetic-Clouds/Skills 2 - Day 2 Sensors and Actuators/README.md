@@ -59,7 +59,37 @@ Connect the sensor's analogue output to **A0** and its power and ground connecti
 
 A digital input usually distinguishes states such as HIGH and LOW. An **analogue input** measures a varying voltage and converts it into a number using an analogue-to-digital converter (ADC).
 
-On the Uno R4 WiFi, `analogRead()` defaults to **10-bit compatibility mode**, producing values from **0 to 1023**. You can request other supported resolutions with `analogReadResolution()`; for example, 12 bits gives **0 to 4095**. The number is an ADC reading, **not a direct physical measurement of emotion or skin conductance in calibrated units**.
+The GSR sensor turns changes in skin resistance (the inverse of conductance) into a varying voltage. The Arduino measures this voltage, not skin conductance directly.
+
+The **analogue-to-digital converter (ADC)** divides the voltage range into discrete steps. By default, the Uno R4 WiFi uses a **10-bit resolution**: 2¹⁰ = 1024 possible values, numbered from 0 to 1023.
+
+Assuming the default 5 V reference, each step corresponds to approximately 4.88 mV. For example:
+
+| Raw ADC reading | Approximate voltage at A0 |
+| --- | --- |
+| 350 | 1.71 V |
+| 351 | 1.72 V |
+| 460 | 2.25 V |
+
+These numbers tell us something about the voltage coming from the sensor, but not yet the actual skin conductance. To interpret them, establish a baseline under consistent conditions and observe how the signal changes relative to it. Electrode contact, movement and individual differences can all affect the readings. Converting the voltage into physical units requires sensor-specific calibration.
+
+### Changing the ADC resolution
+
+On the Uno R4 WiFi, we can increase the resolution by adding one instruction to `setup()`:
+
+```cpp
+analogReadResolution(12);  // Use 12-bit ADC readings
+```
+
+| Resolution | Number of possible values | Output range |
+| --- | ---: | --- |
+| 10-bit (default) | 1,024 | 0–1023 |
+| 12-bit | 4,096 | 0–4095 |
+| 14-bit | 16,384 | 0–16383 |
+
+A higher resolution gives us finer voltage steps, but it does not necessarily make the sensor more accurate. Noise and calibration still matter. Keep the resolution consistent when comparing measurements.
+
+[Arduino Uno R4 WiFi — ADC resolution](https://docs.arduino.cc/tutorials/uno-r4-wifi/adc-resolution)
 
 ## First test — one reading at a time
 
@@ -111,8 +141,6 @@ void loop() {
 
 **Expected result:** A changing number that responds to the sensor, with a smoother output when averaging. Do not treat the raw values as clinically meaningful.
 
-(@ChatGPT: Please explain what the incoming signal means. The values like 350, 351, 460 do not mean much on their own. So - how are these values understood? 
-As you might know this sensor reads the skin conductivity. to measure that you need to start by  imagine that our arduino reads with a resolution of 1024 steps, and that gives you values between 0 and 1023. this means that the arduino measures with a precsion of **10-bit** analog-to-digital converter (ADC). This is the default value to read signals, but you can incrse the steps in between if you with so to do, Chatpgt explain how to do that. )
 
 ---
 
@@ -130,18 +158,29 @@ A GPS receiver listens to satellite signals to estimate **location and time**. I
 
 The GSR sensor sends a varying **analogue voltage**. A GPS module usually sends **digital data over UART** (*Universal Asynchronous Receiver/Transmitter*).
 
-(@ChatGPT: Please expain that UART synoniues with serial communcation, the protovol that is used to communcate with the computer using Serial.print() )
+You have already encountered **serial communication** on Day 1: every time you use `Serial.print()` or `Serial.println()`, you send data to the computer. UART is one common form of serial communication, in which bits are transmitted one after another without a separate clock signal. USB also transmits data serially, but it uses a different protocol.
 
 - **TX** means transmit; **RX** means receive. The module's **TX** normally connects to the Arduino's **RX**.
 - Both ends must agree on a **baud rate**, such as 9600.
 - UART sends a sequence of bytes. A GPS receiver commonly sends readable **NMEA sentences**, which contain fields for location, time and other information.
 - On the **Uno R4 WiFi**, `Serial` communicates with the computer over USB, while `Serial1` uses the board's hardware UART pins for the external GPS module.
 
-(@ChatGPT: Please expain that the arduion communicates with UART with the computer via USB cable. Maybe i got it all wrong - So this communcation lines is already taken and to connect the gps we have to simulate an now UART Port. )
+### Two serial connections on the Uno R4 WiFi
+
+We need to communicate with both the computer and the GPS receiver at the same time.
+
+| Arduino object | Connection | Purpose |
+| --- | --- | --- |
+| `Serial` | USB-C cable | Send readings and debugging messages to the computer |
+| `Serial1` | D0 (RX) and D1 (TX) | Receive data from the GPS module |
+
+On older boards such as the Uno R3, the USB-to-serial interface shares the hardware UART with pins D0 and D1. It was therefore common to use `SoftwareSerial` to simulate a second UART on different pins. On the Uno R4 WiFi these interfaces are separate, so we can use both simultaneously without creating a software serial port.
+
+[Arduino Uno R4 WiFi — USB Serial and UART](https://docs.arduino.cc/tutorials/uno-r4-wifi/cheat-sheet#usb-serial--uart)
 
 ![Serial communication](images/Serial.png)
 
-**Important:** UART is the communication interface. USB Serial is a separate USB connection presented through the Arduino programming environment. The two are convenient to use together, but they are not identical electrical interfaces. Check module voltage levels before wiring.
+**Important:** Connect the GPS transmitter (TX) to Arduino D0 (RX) and share ground. If connecting the GPS receiver's RX as well, check that its input accepts the Arduino's output voltage.
 
 ![Grove GPS wiring](images/GPS1.jpg)
 
@@ -155,9 +194,9 @@ GPS modules send text sentences that must be interpreted. We could write our own
 
 Install **TinyGPS+** using **Sketch → Include Library → Manage Libraries** in the Arduino IDE.
 
-(@ChatGPT: https://github.com/mikalhart/TinyGPSPlus that is the correct link. Please insert the image TinyGps.png from the image folder)
+![TinyGPS++ library](images/TinyGps.png)
 
-[TinyGPS++ documentation](http://arduiniana.org/libraries/tinygpsplus/)
+[TinyGPS++ — GitHub repository](https://github.com/mikalhart/TinyGPSPlus)
 
 ## GPS test sketch
 
@@ -233,9 +272,20 @@ On the Uno R4 WiFi, SPI signals are available through the board's SPI connection
 | **SPI** | SCK, MOSI, MISO, CS (plus power) | SD card |
 | **I²C** | SDA, SCL (plus power and ground) | Many small sensors and displays; not required for our logger |
 
-**A little extra we don't need (for now)... what is I²C??**
-(@ChatGPT please explain this a bit better...)
-**I²C** lets multiple addressed devices share the same two signal lines. The Uno R4 WiFi also provides a **Qwiic connector** for I²C modules. Qwiic and STEMMA QT are connector ecosystems, not separate communication protocols; **Grove** connectors can carry analogue, digital, UART or I²C signals depending on the module. The physical connector alone does not tell you which protocol is used.
+### A little extra — what is I²C?
+
+**I²C** (Inter-Integrated Circuit) allows several devices to communicate with Arduino using just two shared signal lines:
+
+- **SDA** — carries the data.
+- **SCL** — carries the clock signal that synchronises communication.
+
+Imagine connecting a temperature sensor, an accelerometer and a small display to the same two wires. Each device has an address, allowing Arduino to select which device it wants to communicate with. Devices sharing a bus normally need different addresses.
+
+Unlike UART, which typically connects two devices, or SPI, which usually needs a separate chip-select line for each peripheral, I²C can address multiple devices without adding more signal wires.
+
+This is particularly useful for wearable prototypes, where space and wiring are limited. **Qwiic** and **STEMMA QT** modules often have two connectors, allowing several modules to be daisy-chained with short cables.
+
+On the Uno R4 WiFi, the Qwiic connector uses a separate **3.3 V I²C bus**, accessed in code through `Wire1` rather than `Wire`. Qwiic and STEMMA QT are connector ecosystems, not separate protocols. Grove connectors can carry several different signal types, so always check the module's specifications.
 
 ![I²C diagram](images/i2c-schema.jpg)
 
