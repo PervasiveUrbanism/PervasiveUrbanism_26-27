@@ -111,6 +111,9 @@ void loop() {
 
 **Expected result:** A changing number that responds to the sensor, with a smoother output when averaging. Do not treat the raw values as clinically meaningful.
 
+(@ChatGPT: Please explain what the incoming signal means. The values like 350, 351, 460 do not mean much on their own. So - how are these values understood? 
+As you might know this sensor reads the skin conductivity. to measure that you need to start by  imagine that our arduino reads with a resolution of 1024 steps, and that gives you values between 0 and 1023. this means that the arduino measures with a precsion of **10-bit** analog-to-digital converter (ADC). This is the default value to read signals, but you can incrse the steps in between if you with so to do, Chatpgt explain how to do that. )
+
 ---
 
 # 002 — Reading the GPS Receiver
@@ -127,10 +130,14 @@ A GPS receiver listens to satellite signals to estimate **location and time**. I
 
 The GSR sensor sends a varying **analogue voltage**. A GPS module usually sends **digital data over UART** (*Universal Asynchronous Receiver/Transmitter*).
 
+(@ChatGPT: Please expain that UART synoniues with serial communcation, the protovol that is used to communcate with the computer using Serial.print() )
+
 - **TX** means transmit; **RX** means receive. The module's **TX** normally connects to the Arduino's **RX**.
 - Both ends must agree on a **baud rate**, such as 9600.
 - UART sends a sequence of bytes. A GPS receiver commonly sends readable **NMEA sentences**, which contain fields for location, time and other information.
 - On the **Uno R4 WiFi**, `Serial` communicates with the computer over USB, while `Serial1` uses the board's hardware UART pins for the external GPS module.
+
+(@ChatGPT: Please expain that the arduion communicates with UART with the computer via USB cable. So this communcation lines is already taken and to connect the gps we have to simulate an now UART Port. )
 
 ![Serial communication](images/Serial.png)
 
