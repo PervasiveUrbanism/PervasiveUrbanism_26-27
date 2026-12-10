@@ -12,9 +12,9 @@
 | 5 | 30.11.2026 | Monday | Module 2.1 | Prosthetic Clouds: Arduino 101 | 14:00 - 18:00 | 1.12 Public Cluster - Gordon St (22) |
 | 6 | 04.12.2026 | Friday | Module 3.2 | Textiles - Sensing surfaces | 10:30 - 16:30 | 22 Gordon Street, rooms 3.01a and 3.01b |
 | 7 | 11.12.2026 | Friday | Module 2.2 | Prosthetic Clouds: Sensors and Actuators | 14:00 - 18:00 | 22 Gordon Street, room 3.08 N |
-| 8 | 18.12.2026 | Friday | Module 2.3 | Prosthetic Clouds: Design, Fabrication and Data Communication | 10:00 - TBC | 22 Gordon Street, room 3.08 N |
+| 8 | 13.01.2027 | Wednesday | Module 2.3 | Prosthetic Clouds: Design, Fabrication and Data Communication | 09:00 - 13:00 | 1.12 Public Cluster - Gordon St (22) |
 
-The end time on 18 December is to be confirmed.
+The final skills tutorial, originally scheduled for 18 December 2026, has moved to Wednesday 13 January 2027, 09:00–13:00, in room 1.12 at 22 Gordon Street.
 
 
 # SKILLS MODULES
