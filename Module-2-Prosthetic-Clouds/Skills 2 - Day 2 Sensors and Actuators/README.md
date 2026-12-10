@@ -137,7 +137,7 @@ The GSR sensor sends a varying **analogue voltage**. A GPS module usually sends 
 - UART sends a sequence of bytes. A GPS receiver commonly sends readable **NMEA sentences**, which contain fields for location, time and other information.
 - On the **Uno R4 WiFi**, `Serial` communicates with the computer over USB, while `Serial1` uses the board's hardware UART pins for the external GPS module.
 
-(@ChatGPT: Please expain that the arduion communicates with UART with the computer via USB cable. So this communcation lines is already taken and to connect the gps we have to simulate an now UART Port. )
+(@ChatGPT: Please expain that the arduion communicates with UART with the computer via USB cable. Maybe i got it all wrong - So this communcation lines is already taken and to connect the gps we have to simulate an now UART Port. )
 
 ![Serial communication](images/Serial.png)
 
@@ -151,9 +151,11 @@ The exact wiring depends on your module. Confirm its **VCC**, **GND**, **TX** an
 
 ## Why use a library?
 
-GPS modules send text sentences that must be interpreted. We could write our own parser, but that would distract from today's task. **TinyGPS++** turns the incoming stream into accessible values such as latitude, longitude and time.
+GPS modules send text sentences that must be interpreted. We could write our own parser, but that would distract from today's task. **TinyGPS+** turns the incoming stream into accessible values such as latitude, longitude and time.
 
-Install **TinyGPS++** using **Sketch → Include Library → Manage Libraries** in the Arduino IDE.
+Install **TinyGPS+** using **Sketch → Include Library → Manage Libraries** in the Arduino IDE.
+
+(@ChatGPT: https://github.com/mikalhart/TinyGPSPlus that is the correct link. Please insert the image TinyGps.png from the image folder)
 
 [TinyGPS++ documentation](http://arduiniana.org/libraries/tinygpsplus/)
 
@@ -231,6 +233,8 @@ On the Uno R4 WiFi, SPI signals are available through the board's SPI connection
 | **SPI** | SCK, MOSI, MISO, CS (plus power) | SD card |
 | **I²C** | SDA, SCL (plus power and ground) | Many small sensors and displays; not required for our logger |
 
+**A little extra we don't need (for now)... what is I²C??**
+(@ChatGPT please explain this a bit better...)
 **I²C** lets multiple addressed devices share the same two signal lines. The Uno R4 WiFi also provides a **Qwiic connector** for I²C modules. Qwiic and STEMMA QT are connector ecosystems, not separate communication protocols; **Grove** connectors can carry analogue, digital, UART or I²C signals depending on the module. The physical connector alone does not tell you which protocol is used.
 
 ![I²C diagram](images/i2c-schema.jpg)
